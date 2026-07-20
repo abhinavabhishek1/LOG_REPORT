@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["text_or_log_file", "generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Straightforward line-by-line parse of a small Apache-style access log plus three aggregate counts; no tricky edge cases or external dependencies."
+solution_explanation = "Iterate the log lines, count total requests, collect the distinct client IPs (first field), tally each requested path via the request-line regex, then write total_requests, unique_ips and the single most frequent top_path to /app/report.json."
+verification_explanation = "pytest loads /app/report.json and asserts the exact computed values (total_requests == 6, unique_ips == 3, top_path == '/index.html') against the fixed access.log, so the oracle solution scores reward 1 while a no-op agent that produces nothing scores reward 0."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []

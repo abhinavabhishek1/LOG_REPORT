@@ -1,0 +1,8 @@
+# Harbor local run outputs
+.harbor-jobs/
+jobs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
